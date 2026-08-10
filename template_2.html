@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Capital Invitational | September 12, 2026</title>
+<link rel="icon" href="data:image/png;base64,{{LOGO_B64}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-950:#07271a;
+    --green-900:#0b3d24;
+    --green-800:#0f4d2e;
+    --green-700:#166534;
+    --yellow:#f5d90a;
+    --yellow-deep:#e0c400;
+    --red:#c8102e;
+    --cream:#faf7ee;
+    --cream-2:#f2ede0;
+    --ink:#132018;
+    --ink-soft:#4a5c4f;
+    --line:rgba(11,61,36,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:var(--green-900);
+    border-bottom:3px solid var(--yellow);
+  }
+  .nav-inner{
+    max-width:1200px; margin:0 auto; padding:10px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-brand{display:flex; align-items:center; gap:12px;}
+  .nav-brand img{height:46px; width:auto;}
+  .nav-brand span{
+    color:#fdf9e8; font-family:'Playfair Display',serif; font-weight:600;
+    font-size:1.05rem; letter-spacing:.3px; line-height:1.15;
+  }
+  nav.links{display:flex; gap:28px;}
+  nav.links a{
+    color:#e9f2ec; text-decoration:none; font-size:.86rem; font-weight:600;
+    letter-spacing:.6px; text-transform:uppercase; opacity:.9;
+    transition:opacity .2s, color .2s; padding:4px 2px; border-bottom:2px solid transparent;
+  }
+  nav.links a:hover{opacity:1; color:var(--yellow); border-bottom-color:var(--yellow);}
+  .nav-toggle{display:none; background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;}
+
+  @media (max-width: 780px){
+    nav.links{
+      position:absolute; top:100%; left:0; right:0; background:var(--green-900);
+      flex-direction:column; padding:10px 24px 18px; gap:14px;
+      display:none; border-bottom:3px solid var(--yellow);
+    }
+    nav.links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center;
+    background:#0a1f13 url('data:image/jpeg;base64,{{GROUP_B64}}') center 30%/cover no-repeat;
+    text-align:center; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(7,39,26,.55) 0%, rgba(7,39,26,.45) 35%, rgba(7,39,26,.82) 100%);
+  }
+  .hero-content{position:relative; z-index:2; padding:70px 20px 50px; max-width:840px;}
+  .hero-logo{width:170px; margin:0 auto 6px; filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));}
+  .hero-content .eyebrow{
+    color:var(--yellow); letter-spacing:3px; text-transform:uppercase; font-size:.8rem;
+    font-weight:700; margin:10px 0 14px;
+  }
+  .hero-content h1{
+    color:#fffdf5; font-size:clamp(2.1rem, 5vw, 3.4rem); margin:0 0 14px; font-weight:700;
+    text-shadow:0 4px 22px rgba(0,0,0,.35); line-height:1.08;
+  }
+  .hero-sub{
+    color:#f2f5ef; font-size:1.15rem; margin:0 0 8px; font-weight:500;
+  }
+  .hero-sub b{color:var(--yellow);}
+  .hero-venue{color:#d8e3da; font-size:.98rem; margin-bottom:34px;}
+
+  .countdown{
+    display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:10px;
+  }
+  .countdown .box{
+    background:rgba(250,247,238,.1);
+    border:1px solid rgba(245,217,10,.45);
+    backdrop-filter:blur(6px);
+    border-radius:10px; min-width:86px; padding:14px 10px 12px;
+  }
+  .countdown .num{
+    font-family:'Playfair Display',serif; font-weight:700; font-size:2.1rem; color:#fffef9; line-height:1;
+  }
+  .countdown .label{
+    font-size:.66rem; letter-spacing:1.6px; text-transform:uppercase; color:var(--yellow);
+    margin-top:6px; font-weight:700;
+  }
+
+  .scroll-cue{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:2;
+    color:#eef3ec; opacity:.75; font-size:.75rem; letter-spacing:2px; text-transform:uppercase;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:86px 24px;}
+  .wrap{max-width:1080px; margin:0 auto;}
+  .kicker{
+    text-align:center; color:var(--green-700); text-transform:uppercase; letter-spacing:3px;
+    font-size:.78rem; font-weight:700; margin-bottom:10px;
+  }
+  .section-title{
+    text-align:center; font-size:clamp(1.7rem,3vw,2.4rem); margin:0 0 18px; color:var(--green-950);
+  }
+  .section-title .amp{color:var(--red); font-style:italic;}
+  .divider{
+    width:64px; height:3px; background:var(--yellow); margin:0 auto 40px; border-radius:2px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-text{
+    max-width:740px; margin:0 auto; text-align:center; font-size:1.08rem; line-height:1.85;
+    color:var(--ink-soft);
+  }
+  .about-text p{margin:0 0 20px;}
+  .flag-rule{
+    display:flex; align-items:center; justify-content:center; gap:14px; margin:34px 0 6px; color:var(--green-700);
+  }
+  .flag-rule .line{width:60px; height:1px; background:var(--line);}
+
+  /* ---------- ITINERARY ---------- */
+  .itinerary-wrap{
+    background:var(--green-900); border-radius:18px; padding:52px 40px; color:#eef3ec;
+    box-shadow:0 25px 60px -20px rgba(11,61,36,.5);
+    position:relative; overflow:hidden;
+  }
+  .itinerary-wrap::after{
+    content:''; position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+    background:radial-gradient(circle, rgba(245,217,10,.14), transparent 70%);
+  }
+  .itinerary-wrap .section-title, .itinerary-wrap .kicker{color:#f5f8f2;}
+  .itinerary-wrap .kicker{color:var(--yellow);}
+  .itinerary-note{
+    text-align:center; font-size:.85rem; color:#c9d6cc; font-style:italic; margin:-10px 0 34px;
+  }
+  .timeline{max-width:620px; margin:0 auto; list-style:none; padding:0;}
+  .timeline li{
+    display:grid; grid-template-columns:120px 1fr; gap:22px; align-items:baseline;
+    padding:18px 0; border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .timeline li:last-child{border-bottom:none;}
+  .timeline .time{
+    font-family:'Playfair Display',serif; font-weight:700; color:var(--yellow); font-size:1.05rem; text-align:right;
+  }
+  .timeline .what b{display:block; font-size:1.05rem; color:#fff; margin-bottom:3px;}
+  .timeline .what span{font-size:.9rem; color:#c9d6cc;}
+
+  @media (max-width:560px){
+    .itinerary-wrap{padding:36px 22px;}
+    .timeline li{grid-template-columns:78px 1fr; gap:14px;}
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 0.85fr; grid-template-rows:1fr 1fr; gap:18px;
+  }
+  .gallery-grid figure{
+    margin:0; position:relative; overflow:hidden; border-radius:14px; background:#0b2a1a;
+    box-shadow:0 14px 34px -18px rgba(11,61,36,.4); cursor:zoom-in;
+  }
+  .gallery-grid figure.big{grid-column:1; grid-row:1 / span 2;}
+  .gallery-grid figure.vid{grid-column:3; grid-row:1 / span 2; cursor:default;}
+  .gallery-grid img, .gallery-grid video{
+    width:100%; height:100%; object-fit:cover; object-position:center 78%; transition:transform .5s ease;
+    display:block; min-height:220px;
+  }
+  .gallery-grid figure.vid video{object-position:center 42%;}
+  .gallery-grid figure:not(.vid):hover img{transform:scale(1.06);}
+  .gallery-grid figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:16px 18px;
+    background:linear-gradient(0deg, rgba(7,39,26,.88), transparent);
+    color:#f4f7f1; font-size:.86rem; font-weight:600; letter-spacing:.2px;
+  }
+  .gallery-grid figure.vid figcaption{
+    display:flex; align-items:center; gap:8px;
+  }
+  .gallery-grid figure.vid figcaption::before{
+    content:'\25B6'; color:var(--yellow); font-size:.7rem;
+  }
+  @media (max-width:900px){
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid figure.big{grid-column:1 / span 2; grid-row:auto;}
+    .gallery-grid figure.vid{grid-column:1 / span 2; grid-row:auto;}
+    .gallery-grid figure.vid video{min-height:340px;}
+  }
+  @media (max-width:560px){
+    .gallery-grid{grid-template-columns:1fr;}
+    .gallery-grid figure.big, .gallery-grid figure.vid{grid-column:1; grid-row:auto;}
+  }
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(5,20,12,.92); z-index:1000;
+    display:none; align-items:center; justify-content:center; padding:30px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:min(92vw,1100px); max-height:88vh; border-radius:8px; box-shadow:0 30px 80px rgba(0,0,0,.5);}
+  .lightbox-close{
+    position:absolute; top:22px; right:28px; color:#fff; font-size:2rem; cursor:pointer; line-height:1;
+    background:none; border:none;
+  }
+
+  /* ---------- LOCATION ---------- */
+  .location{background:var(--cream-2);}
+  .loc-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:16px; overflow:hidden;
+    box-shadow:0 20px 50px -24px rgba(11,61,36,.35);
+  }
+  .loc-info{background:var(--green-900); color:#eef3ec; padding:46px 42px;}
+  .loc-info h3{color:#fff; margin:0 0 4px; font-size:1.5rem;}
+  .loc-info .club-sub{color:var(--yellow); font-size:.82rem; text-transform:uppercase; letter-spacing:2px; font-weight:700; margin-bottom:22px;}
+  .loc-row{display:flex; gap:14px; margin-bottom:18px; align-items:flex-start;}
+  .loc-row .ico{
+    width:34px; height:34px; border-radius:50%; background:rgba(245,217,10,.15); border:1px solid rgba(245,217,10,.4);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem;
+  }
+  .loc-row div p{margin:0; font-size:.95rem; color:#dce7df; line-height:1.5;}
+  .loc-row div a{color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35);}
+  .loc-photo{position:relative;}
+  .loc-photo img{width:100%; height:100%; object-fit:cover; min-height:320px;}
+  @media (max-width:780px){
+    .loc-grid{grid-template-columns:1fr;}
+    .loc-photo img{min-height:240px;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--green-950); color:#b9c8bd; text-align:center; padding:38px 24px 30px;
+    font-size:.82rem;
+  }
+  footer .fl{height:34px; margin:0 auto 14px; opacity:.9;}
+  footer p{margin:4px 0;}
+  footer .yellow{color:var(--yellow);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <img src="data:image/png;base64,{{LOGO_B64}}" alt="National Capital Invitational logo">
+      <span>National Capital<br>Invitational</span>
+    </div>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#itinerary">Itinerary</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#location">Location</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-content">
+    <img class="hero-logo" src="data:image/png;base64,{{LOGO_B64}}" alt="National Capital Invitational">
+    <div class="eyebrow">Save the Date</div>
+    <div class="hero-sub"><b>Friday, September 12, 2026</b></div>
+    <div class="hero-venue">The Meadows Golf &amp; Country Club &nbsp;•&nbsp; Ottawa, Ontario</div>
+
+    <div class="countdown" id="countdown">
+      <div class="box"><div class="num" id="cd-days">--</div><div class="label">Days</div></div>
+      <div class="box"><div class="num" id="cd-hours">--</div><div class="label">Hours</div></div>
+      <div class="box"><div class="num" id="cd-mins">--</div><div class="label">Minutes</div></div>
+      <div class="box"><div class="num" id="cd-secs">--</div><div class="label">Seconds</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">&#8595; scroll</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">Est. Tradition</div>
+    <h2 class="section-title">The Annual <span class="amp">National Capital</span> Invitational</h2>
+    <div class="divider"></div>
+    <div class="about-text">
+      <p>Every fall, friends from across the National Capital Region tee it up for a day of competitive golf, laughs, and a little friendly trash talk. What started as a small foursome has grown into a full-field invitational — and this year's edition tees off at The Meadows Golf &amp; Country Club on September 12th, 2026.</p>
+      <p>Whether you're chasing the trophy or just here for the post-round stories, welcome back to the National Capital Invitational.</p>
+    </div>
+    <div class="flag-rule"><div class="line"></div>&#9873;<div class="line"></div></div>
+  </div>
+</section>
+
+<section id="itinerary">
+  <div class="wrap">
+    <div class="itinerary-wrap">
+      <div class="kicker">Tournament Day</div>
+      <h2 class="section-title">Schedule &amp; Itinerary</h2>
+      <p class="itinerary-note">See you on the course — here's the plan for the day.</p>
+      <ul class="timeline">
+        <li>
+          <div class="time">12:00 PM</div>
+          <div class="what"><b>Check-In &amp; Warmup</b><span>Registration and time to loosen up before the round</span></div>
+        </li>
+        <li>
+          <div class="time">1:00 PM</div>
+          <div class="what"><b>Shotgun Start</b><span>18 holes — format announced on arrival</span></div>
+        </li>
+        <li>
+          <div class="time">5:30 PM</div>
+          <div class="what"><b>Food &amp; Patio Pints</b><span>Post-round food and drinks on the patio</span></div>
+        </li>
+        <li>
+          <div class="time">6:00 PM</div>
+          <div class="what"><b>Awards &amp; Prizes</b><span>Trophy presentation and celebration</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="kicker">Through the Years</div>
+    <h2 class="section-title">Gallery</h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <figure class="big" data-full="data:image/jpeg;base64,{{GROUP_B64}}">
+        <img src="data:image/jpeg;base64,{{GROUP_B64}}" alt="National Capital Invitational group photo">
+        <figcaption>The full field &mdash; National Capital Invitational</figcaption>
+      </figure>
+      <figure data-full="data:image/jpeg;base64,{{SIGN_B64}}">
+        <img src="data:image/jpeg;base64,{{SIGN_B64}}" alt="Welcome sign from a previous year">
+        <figcaption>A warm welcome, previous year</figcaption>
+      </figure>
+      <figure data-full="data:image/jpeg;base64,{{COURSE_B64}}">
+        <img src="data:image/jpeg;base64,{{COURSE_B64}}" alt="The Meadows Golf and Country Club course">
+        <figcaption>This year's host: The Meadows G&amp;CC</figcaption>
+      </figure>
+      <figure class="vid">
+        <video autoplay muted loop playsinline poster="data:image/jpeg;base64,{{VIDEO_POSTER_B64}}">
+          <source src="data:video/webm;base64,{{VIDEO_WEBM_B64}}" type="video/webm">
+          <source src="data:video/mp4;base64,{{VIDEO_B64}}" type="video/mp4">
+        </video>
+        <figcaption>Sinking putts and pints</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="location" class="location">
+  <div class="wrap">
+    <div class="kicker">Get There</div>
+    <h2 class="section-title">Location</h2>
+    <div class="divider"></div>
+    <div class="loc-grid">
+      <div class="loc-info">
+        <h3>The Meadows Golf &amp; Country Club</h3>
+        <div class="club-sub">Ottawa, Ontario</div>
+
+        <div class="loc-row">
+          <div class="ico">&#128205;</div>
+          <div><p>4335 Hawthorne Road<br>Ottawa, ON, Canada</p></div>
+        </div>
+        <div class="loc-row">
+          <div class="ico">&#128222;</div>
+          <div><p><a href="tel:+16138222582">613-822-2582</a></p></div>
+        </div>
+        <div class="loc-row">
+          <div class="ico">&#9971;</div>
+          <div><p><a href="https://themeadowsgolf.ca/meadows" target="_blank" rel="noopener">themeadowsgolf.ca</a></p></div>
+        </div>
+        <div class="loc-row">
+          <div class="ico">&#128197;</div>
+          <div><p>Friday, September 12, 2026</p></div>
+        </div>
+      </div>
+      <div class="loc-photo">
+        <img src="data:image/jpeg;base64,{{COURSE_B64}}" alt="The Meadows Golf and Country Club">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img class="fl" src="data:image/png;base64,{{LOGO_B64}}" alt="logo">
+  <p><span class="yellow">National Capital Invitational</span> &middot; September 12, 2026 &middot; The Meadows Golf &amp; Country Club</p>
+  <p>&copy; 2026 National Capital Invitational. All rights reserved.</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  // Mobile nav toggle
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('.links a').forEach(a=>{
+    a.addEventListener('click', ()=> document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Countdown to Sept 12, 2026, 1:00 PM Eastern (shotgun start)
+  var target = new Date('2026-09-12T13:00:00-04:00').getTime();
+  function tick(){
+    var now = new Date().getTime();
+    var diff = target - now;
+    if(diff < 0){ diff = 0; }
+    var d = Math.floor(diff/(1000*60*60*24));
+    var h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    var m = Math.floor((diff%(1000*60*60))/(1000*60));
+    var s = Math.floor((diff%(1000*60))/1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Lightbox
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.gallery-grid figure[data-full]').forEach(function(fig){
+    fig.addEventListener('click', function(){
+      lightboxImg.src = fig.getAttribute('data-full');
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox(){ lightbox.classList.remove('open'); lightboxImg.src=''; }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
